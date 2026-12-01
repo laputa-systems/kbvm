@@ -27,9 +27,9 @@ jobs:
         with:
           persist-credentials: false
           submodules: true
-      - uses: laputa-systems/buildlib/setup@4ed2e0a1e0a5d23911ffccdd97349d30a7885f01 # v0.3.2
+      - uses: laputa-systems/buildlib/setup@e17359d523dcc5eaa2639e675b98c40b3a17294d # v0.5.0
         with:
-          tools: gluon
+          tools: gluon kache
           lock: .github/tools.lock.json
       - name: build libxkbcommon
         run: |
@@ -37,5 +37,13 @@ jobs:
           sudo apt-get install -y bison libxml2-dev
           meson setup libxkbcommon/build libxkbcommon -Ddefault_library=static -Denable-x11=false -Denable-wayland=false
           ninja -C libxkbcommon/build libxkbcommon.a
+      - id: repomod-kache
+        uses: laputa-systems/buildlib/kache-restore@e17359d523dcc5eaa2639e675b98c40b3a17294d # v0.5.0
+        with:
+          target: native
       - name: lint
         run: make lint
+      - uses: laputa-systems/buildlib/kache-save@e17359d523dcc5eaa2639e675b98c40b3a17294d # v0.5.0
+        with:
+          key: ${{ steps.repomod-kache.outputs.key }}
+          cache-hit: ${{ steps.repomod-kache.outputs.cache-hit }}
