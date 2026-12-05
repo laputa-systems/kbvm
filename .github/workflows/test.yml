@@ -27,9 +27,9 @@ jobs:
         with:
           persist-credentials: false
           submodules: true
-      - uses: laputa-systems/buildlib/setup@2da717c9157b9312f88972fd944c1f1f2a59d6af # v0.10.0
+      - uses: laputa-systems/buildlib/setup@93bc21bee5531eab4793e7a66649767d8bdd4337 # v0.13.0
         with:
-          tools: gluon kache
+          tools: gluon kache git
           lock: .github/tools.lock.json
       - name: build libxkbcommon
         run: |
