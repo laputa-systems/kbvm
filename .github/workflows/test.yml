@@ -27,7 +27,7 @@ jobs:
         with:
           persist-credentials: false
           submodules: true
-      - uses: laputa-systems/buildlib/setup@93bc21bee5531eab4793e7a66649767d8bdd4337 # v0.13.0
+      - uses: laputa-systems/buildlib/setup@33193d4e6de02cd035fd4f8aff99b87e2f82eb86 # v0.14.0
         with:
           tools: gluon kache git
           lock: .github/tools.lock.json
@@ -48,7 +48,7 @@ jobs:
           meson setup .work/src/libxkbcommon-build .work/src/libxkbcommon -Denable-x11=false -Denable-wayland=false -Denable-docs=false -Denable-tools=false -Denable-xkbregistry=false -Denable-bash-completion=false -Dxkb-config-root="$GITHUB_WORKSPACE/.work/src/xkc-install/share/X11/xkb"
           ninja -C .work/src/libxkbcommon-build
       - id: repomod-kache
-        uses: laputa-systems/buildlib/kache-restore@2da717c9157b9312f88972fd944c1f1f2a59d6af # v0.10.0
+        uses: laputa-systems/buildlib/kache-restore@33193d4e6de02cd035fd4f8aff99b87e2f82eb86 # v0.14.0
         with:
           target: native
       - name: test
@@ -56,7 +56,7 @@ jobs:
           KBVM_XKBCOMMON_XKB_ROOT: "${{ github.workspace }}/.work/src/xkc-install/share/X11/xkb"
           PKG_CONFIG_PATH: "${{ github.workspace }}/.work/src/xkc-install/share/pkgconfig"
         run: make test
-      - uses: laputa-systems/buildlib/kache-save@2da717c9157b9312f88972fd944c1f1f2a59d6af # v0.10.0
+      - uses: laputa-systems/buildlib/kache-save@33193d4e6de02cd035fd4f8aff99b87e2f82eb86 # v0.14.0
         with:
           key: ${{ steps.repomod-kache.outputs.key }}
           cache-hit: ${{ steps.repomod-kache.outputs.cache-hit }}
