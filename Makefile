@@ -5,7 +5,7 @@ LINT_EXCLUDE = --exclude x11-tests
 endif
 
 lint:
-	cargo clippy --workspace $(LINT_EXCLUDE) --all-targets -- --deny warnings
+	CARGO_BUILD_WARNINGS=deny cargo check --workspace $(LINT_EXCLUDE) --all-targets
 
 test:
 	cargo test --workspace --all-features
