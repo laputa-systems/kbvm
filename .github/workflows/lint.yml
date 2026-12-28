@@ -29,7 +29,7 @@ jobs:
           submodules: true
       - uses: laputa-systems/buildlib/setup@v0.17.0
         with:
-          tools: gluon kache
+          tools: gluon forge
           lock: .github/tools.lock.json
       - name: build libxkbcommon
         run: |
@@ -37,13 +37,14 @@ jobs:
           sudo apt-get install -y bison libxml2-dev
           meson setup libxkbcommon/build libxkbcommon -Ddefault_library=static -Denable-x11=false -Denable-wayland=false
           ninja -C libxkbcommon/build libxkbcommon.a
-      - id: repomod-kache
-        uses: laputa-systems/buildlib/kache-restore@v0.17.0
+      - id: forge
+        uses: laputa-systems/buildlib/forge-restore@v0.17.0
         with:
           target: native
       - name: lint
         run: make lint
-      - uses: laputa-systems/buildlib/kache-save@v0.17.0
+      - uses: laputa-systems/buildlib/forge-save@v0.17.0
+        if: github.ref == 'refs/heads/master'
         with:
-          key: ${{ steps.repomod-kache.outputs.key }}
-          cache-hit: ${{ steps.repomod-kache.outputs.cache-hit }}
+          key: ${{ steps.forge.outputs.key }}
+          cache-hit: ${{ steps.forge.outputs.cache-hit }}
